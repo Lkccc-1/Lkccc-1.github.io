@@ -34,7 +34,7 @@
   .cover-top{ margin-top:14mm; }
   .cover-title{ font-size:15pt; color:#334155; margin-top:2mm; }
   .cover-line{ margin-top:9mm; font-size:11pt; line-height:1.85; color:#334155; max-width:150mm; }
-  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:11mm; }
+  .stats{ display:grid; grid-template-columns:repeat(5,1fr); gap:4mm; margin-top:11mm; }
   .stat{ border-top:3px solid #0b5cad; padding-top:2.5mm; }
   .stat .n{ font-size:22pt; font-weight:800; color:#0f172a; line-height:1.1; }
   .stat .l{ font-size:8.5pt; color:#64748b; margin-top:1mm; }
@@ -109,36 +109,39 @@
 <!-- ============ P1 封面 ============ -->
 <div class="page">
   <div class="cover-top">
-    <div class="eyebrow">AI 产品经理 · 求职作品集 · 2026.11</div>
-    <h1>三个 AI 产品<br>和一套能复用的方法</h1>
-    <div class="cover-title">物流单证校验 · 采购合同审查 · 售后分诊 · 工程资料验收</div>
+    <div class="eyebrow">AI 产品经理 / AI 解决方案工程师 · 求职作品集 · 2026.12</div>
+    <h1>四个 AI 产品<br>和一套能复用的方法</h1>
+    <div class="cover-title">手写 RAG 上线 · 工程资料验收 · 物流单证校验 · 采购合同审查 · 售后分诊</div>
   </div>
 
   <div class="cover-line">
-    我不是「会写 Prompt 的人」。我做的是同一件事的四个版本：<br>
+    我不是「会写 Prompt 的人」。我做的是同一件事的五个版本：<br>
     <b>把模糊的业务要求拆成可判定的检查项 → 用证据支撑每个结论 → 把决定权留给人 → 用评测集证明它有效。</b>
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="n">25</div><div class="l">条跨单校验规则</div></div>
+    <div class="stat"><div class="n">9/9</div><div class="l">公网冒烟 · 已上线</div></div>
+    <div class="stat"><div class="n">669</div><div class="l">份真实工程文件</div></div>
+    <div class="stat"><div class="n">30/30</div><div class="l">手写 RAG 动作准确率</div></div>
     <div class="stat"><div class="n">90.7%</div><div class="l">物流场景问题检出</div></div>
     <div class="stat"><div class="n">83.1</div><div class="l">合同审查 F1</div></div>
-    <div class="stat"><div class="n">669</div><div class="l">份真实工程文件</div></div>
   </div>
 
   <div style="margin-top:10mm;">
     <div class="lbl">30 秒读法</div>
     <div class="sub" style="font-size:9.5pt;">
-      想看最相关的 → P2 物流 AI 任务台（含 20 票评测与边界）<br>
-      想看方法是否可迁移 → P4 三个同构系统<br>
-      想知道我哪里不懂 → P5 边界与 30 天补课计划
+      想看已上线的工程化实现 → P2 手写 RAG 售后问答（Docker + 认证 / 限流 / 缓存）<br>
+      想看真实业务里的落地 → P3 竣工资料检查器（真实项目 · 669 份文件）<br>
+      想看最完整的评测设计 → P4 物流 AI 任务台（20 票评测与边界）<br>
+      想看方法是否可迁移 → P5 同构结构总表<br>
+      想知道我哪里不懂 → P6 边界与 30 天补课计划
     </div>
   </div>
 
   <div class="cover-foot">
     <div>
       <b style="font-size:12pt; color:#0f172a;">刘恺希</b><br>
-      广州 · 18038864893 · 1010587473@qq.com
+      广州 / 佛山 · 18038864893 · 1010587473@qq.com
     </div>
     <div style="text-align:right;">
       在线作品集 <a href="https://lkccc-1.github.io/">lkccc-1.github.io</a><br>
@@ -148,9 +151,129 @@
   <div class="pnum">01</div>
 </div>
 
-<!-- ============ P2 旗舰项目 ============ -->
+<!-- ============ P2 已上线：手写 RAG 售后问答 ============ -->
 <div class="page">
-  <div class="eyebrow">重点项目 01</div>
+  <div class="eyebrow">重点项目 01 · 已上线</div>
+  <h2>售后问答服务｜手写 RAG 全链路</h2>
+  <div class="sub" style="font-size:9.5pt;">个人项目 · 2026.12 · FastAPI + Docker Compose + Redis · 不用 Dify / LangChain，纯 Python 手写（与 Dify 版同口径）</div>
+  <div class="hr"></div>
+
+  <div class="grid2" style="margin-bottom:4mm;">
+    <div>
+      <div class="lbl">问题</div>
+      <div style="font-size:9.5pt;">电商售后问答要同时处理两类事实：<b>15 篇政策文档</b>的条款依据，和由订单状态决定的时限（下单几天、7 日窗口、发货超时）。还要知道什么时候<b>该拒答、该转人工</b>。</div>
+    </div>
+    <div>
+      <div class="lbl">我的判断</div>
+      <div style="font-size:9.5pt;">上线不是把 <b>/ask</b> 跑通，而是把「<b>谁能调、最多花多少、出错怎么查、答错怎么兜底</b>」一起解决——认证、限流、缓存、trace_id 与拒答边界都得在。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:4mm;">
+    <div class="lbl">方案：RAG 全链路 + 上线护栏</div>
+    <div class="grid3" style="margin-top:2mm;">
+      <div>
+        <h3>检索</h3>
+        <div class="small">按 H2 小节切块并加标题前缀；bge-m3 embedding → 向量检索 → rerank 取 top-1 文档块；证据阈值不过不硬答。</div>
+      </div>
+      <div>
+        <h3>生成 + 自检</h3>
+        <div class="small">grounded 生成只依据命中的政策块，每条带引用；生成后再跑一次 verify 自检；涉及钱、权、隐私与超范围问题转人工 / 拒答。</div>
+      </div>
+      <div>
+        <h3>上线护栏</h3>
+        <div class="small">API Key 认证（常量时间比较）、固定窗口限流 10 次/分、语义缓存（余弦 ≥0.95 命中）、trace_id 全链路日志、公网演示页（公开演示 Key）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">评测与实测（dev 30 条 · 公网实测）</div>
+  <table style="margin-bottom:2mm;">
+    <tr><th style="width:24%">指标</th><th style="width:30%">结果</th><th>口径</th></tr>
+    <tr><td>动作准确率</td><td class="big">30/30</td><td>dev 30 条回归：该答 / 该拒 / 该转人工</td></tr>
+    <tr><td>引用命中</td><td class="big">21/21</td><td>需要引用政策的题目，命中任一 / 全部</td></tr>
+    <tr><td>任务完成</td><td class="big">30/30</td><td>dev 30 条全量回归判分（含应拒答 / 应转人工题）</td></tr>
+    <tr><td>同问命中语义缓存</td><td class="big">0.29s · tokens 0</td><td>LLM 首次 42s → 命中 0.29s；同义改写 sim 0.99 也命中</td></tr>
+    <tr><td>公网冒烟 / 5 人实测</td><td class="big">9/9</td><td>无 Key 401 · 错 Key 401 · 演示 Key 200 · 再问 cached=True；5 人可打开 5–6s</td></tr>
+  </table>
+
+  <div class="card" style="margin:3mm 0;">
+    <div class="lbl">上线后真实踩到的 3 个坑（面试可讲）</div>
+    <div class="grid3" style="margin-top:2mm;">
+      <div>
+        <h3>免费隧道域名轮换</h3>
+        <div class="small">localhost.run 免费域名约 4 分钟换一次：ssh 进程还活着，旧链接却变成「隧道未连接」页。→ 外链要持续心跳，把链接可用性算进验收。</div>
+      </div>
+      <div>
+        <h3>Redis 掉线静默 fail open</h3>
+        <div class="small">容器 Exited (255) 后 /ask 照样 200，但语义缓存永不命中；靠冒烟第 8 项「同问再问 cached=True」才抓到。→ 健康检查要测副作用，不只看状态码。</div>
+      </div>
+      <div>
+        <h3>口语问法检索偏差</h3>
+        <div class="small">「这货我不想要了」命中换货规则而不是七天无理由。→ 评测集要留口语样本，口语扩展不能只在书面问法上验证。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote" style="margin-top:3mm;">
+    面试可现场演示：公网版一条命令跑完 9 项冒烟（401 → 200 → cached=True），或用脚本复跑 dev 30 条评测。
+  </div>
+
+  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>02</span></div>
+</div>
+
+<!-- ============ P3 竣工 + 迁移 ============ -->
+<div class="page">
+  <div class="eyebrow">重点项目 02 + 能力迁移</div>
+  <h2>唯一一个跑在真实业务里的项目</h2>
+  <div class="sub" style="font-size:9.5pt;">竣工资料检查器 · 在职期间自建 · 基于大型电力工程项目真实资料（已脱敏）</div>
+  <div class="hr"></div>
+
+  <div class="grid2" style="margin-bottom:3mm;">
+    <div>
+      <div class="lbl">问题</div>
+      <div style="font-size:9.4pt;">一套 220kV 线路资料 <b>669 份文件</b>，送审前资料员要人工翻 <b>1–2 天</b>，靠经验判断「齐不齐、对不对」。漏一项就退回重做。</div>
+    </div>
+    <div>
+      <div class="lbl">做法</div>
+      <div style="font-size:9.4pt;">把「帮我检查」拆成 <b>251 个检查点</b>；规则先筛（文件名 / 路径），只有 0.40–0.62 的疑似片段才交大模型复核；输出「疑似 + 原文依据 + 印章核查」，<b>人确认、人签字</b>。</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">251</div><div class="l">检查点</div></div>
+    <div class="kpi"><div class="n">669</div><div class="l">份文件</div></div>
+    <div class="kpi"><div class="n">74.7%</div><div class="l">F1（P 90.6 / R 63.6）</div></div>
+    <div class="kpi"><div class="n">61.8%</div><div class="l">跨项目 F1（-12.9）</div></div>
+    <div class="kpi"><div class="n">3 人</div><div class="l">UAT 验证</div></div>
+  </div>
+
+  <div class="card" style="margin:3mm 0 4mm;">
+    <div class="lbl">这个项目教我的三件事（也是我做 AI 产品的方法）</div>
+    <ul style="margin-top:2mm; font-size:9.4pt;">
+      <li><b>跨项目掉 12.9 个点，说明阈值不能复用。</b>所以我把「每个项目重新校准」写进了上线门槛，而不是当成 bug 去修。</li>
+      <li><b>召回 63.6% 意味着漏掉三分之一。</b>所以产品设计成「规则初筛 + 人工确认」，而不是宣称自动检查完成。</li>
+      <li><b>结果必须能下发到人。</b>所以输出是 Excel 整改单，不是一份检查报告——检查没有闭环等于没做。</li>
+    </ul>
+  </div>
+
+  <div class="hr-l"></div>
+  <h3>四个 AI 项目 + 一个工程系统，其实是同一个结构</h3>
+  <table style="margin-top:2mm; font-size:8.8pt;">
+    <tr><th style="width:22%">项目</th><th style="width:40%">共同结构</th><th>不同点</th></tr>
+    <tr><td>01 手写 RAG 售后问答</td><td rowspan="5" style="vertical-align:middle;">按清单逐条判断<br>→ 引原文作证据<br>→ 分档给结论<br>→ 人工确认<br>→ 输出可下发结果</td><td>已上线工程化：认证 / 限流 / 语义缓存 / trace_id，与 Dify 版同口径</td></tr>
+    <tr><td>02 竣工资料检查器</td><td>文件齐套性，规则为主</td></tr>
+    <tr><td>03 物流任务台</td><td>跨单据一致性，责任链决定产品形态</td></tr>
+    <tr><td>04 合同审查</td><td>条款语义，逐字引用是硬指标</td></tr>
+    <tr><td>05 售后智服</td><td>对话分流，边界比答案更重要</td></tr>
+  </table>
+
+  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>03</span></div>
+</div>
+
+<!-- ============ P4 物流旗舰项目 ============ -->
+<div class="page">
+  <div class="eyebrow">重点项目 03</div>
   <h2>物流 AI 任务台｜空运出口单证与异常校验</h2>
   <div class="sub" style="font-size:9.5pt;">个人研究项目 · 2026.11 · 16 页作品集 · 5 屏可点原型 · 单文件离线 HTML</div>
   <div class="hr"></div>
@@ -208,12 +331,12 @@
     我不会对外说「检出率 100%」。20 票只证明方法可行；真实试点需要 100+ 票与现场基线。
   </div>
 
-  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>02</span></div>
+  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>04</span></div>
 </div>
 
-<!-- ============ P3 两个项目 ============ -->
+<!-- ============ P5 合同审查 + 售后智服 ============ -->
 <div class="page">
-  <div class="eyebrow">重点项目 02 / 03</div>
+  <div class="eyebrow">重点项目 04 / 05</div>
   <h2>把同一套方法，用在另外两个场景</h2>
   <div class="sub" style="font-size:9.5pt;">共同结构：按清单逐条判断 → 引原文作证据 → 分档给结论 → 人工确认 → 输出可下发的结果</div>
   <div class="hr"></div>
@@ -259,58 +382,11 @@
     <div class="kpi"><div class="n">7.0s</div><div class="l">平均首响</div></div>
   </div>
 
-  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>03</span></div>
+
+  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>05</span></div>
 </div>
 
-<!-- ============ P4 竣工 + 迁移 ============ -->
-<div class="page">
-  <div class="eyebrow">重点项目 04 + 能力迁移</div>
-  <h2>唯一一个跑在真实业务里的项目</h2>
-  <div class="sub" style="font-size:9.5pt;">竣工资料检查器 · 在职期间自建 · 基于大型电力工程项目真实资料（已脱敏）</div>
-  <div class="hr"></div>
-
-  <div class="grid2" style="margin-bottom:3mm;">
-    <div>
-      <div class="lbl">问题</div>
-      <div style="font-size:9.4pt;">一套 220kV 线路资料 <b>669 份文件</b>，送审前资料员要人工翻 <b>1–2 天</b>，靠经验判断「齐不齐、对不对」。漏一项就退回重做。</div>
-    </div>
-    <div>
-      <div class="lbl">做法</div>
-      <div style="font-size:9.4pt;">把「帮我检查」拆成 <b>251 个检查点</b>；规则先筛（文件名 / 路径），只有 0.40–0.62 的疑似片段才交大模型复核；输出「疑似 + 原文依据 + 印章核查」，<b>人确认、人签字</b>。</div>
-    </div>
-  </div>
-
-  <div class="kpi-row">
-    <div class="kpi"><div class="n">251</div><div class="l">检查点</div></div>
-    <div class="kpi"><div class="n">669</div><div class="l">份文件</div></div>
-    <div class="kpi"><div class="n">74.7%</div><div class="l">F1（P 90.6 / R 63.6）</div></div>
-    <div class="kpi"><div class="n">61.8%</div><div class="l">跨项目 F1（-12.9）</div></div>
-    <div class="kpi"><div class="n">3 人</div><div class="l">UAT 验证</div></div>
-  </div>
-
-  <div class="card" style="margin:3mm 0 4mm;">
-    <div class="lbl">这个项目教我的三件事（也是我做 AI 产品的方法）</div>
-    <ul style="margin-top:2mm; font-size:9.4pt;">
-      <li><b>跨项目掉 12.9 个点，说明阈值不能复用。</b>所以我把「每个项目重新校准」写进了上线门槛，而不是当成 bug 去修。</li>
-      <li><b>召回 63.6% 意味着漏掉三分之一。</b>所以产品设计成「规则初筛 + 人工确认」，而不是宣称自动检查完成。</li>
-      <li><b>结果必须能下发到人。</b>所以输出是 Excel 整改单，不是一份检查报告——检查没有闭环等于没做。</li>
-    </ul>
-  </div>
-
-  <div class="hr-l"></div>
-  <h3>三个 AI 项目 + 一个工程系统，其实是同一个结构</h3>
-  <table style="margin-top:2mm; font-size:8.8pt;">
-    <tr><th style="width:22%">项目</th><th style="width:40%">共同结构</th><th>不同点</th></tr>
-    <tr><td>竣工资料检查器</td><td rowspan="4" style="vertical-align:middle;">按清单逐条判断<br>→ 引原文作证据<br>→ 分档给结论<br>→ 人工确认<br>→ 输出可下发结果</td><td>文件齐套性，规则为主</td></tr>
-    <tr><td>合同审查</td><td>条款语义，逐字引用是硬指标</td></tr>
-    <tr><td>售后智服</td><td>对话分流，边界比答案更重要</td></tr>
-    <tr><td>物流任务台</td><td>跨单据一致性，责任链决定产品形态</td></tr>
-  </table>
-
-  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>04</span></div>
-</div>
-
-<!-- ============ P5 边界 ============ -->
+<!-- ============ P6 边界 ============ -->
 <div class="page">
   <div class="eyebrow">边界 · 计划 · 联系</div>
   <h2>我不知道的，和我打算怎么补</h2>
@@ -358,7 +434,7 @@
     <div style="display:flex; justify-content:space-between; align-items:flex-end;">
       <div>
         <div style="font-size:14pt; font-weight:800; color:#0f172a;">刘恺希</div>
-        <div class="sub" style="font-size:9.5pt;">AI 产品经理（物流 / 供应链方向）· 广州 · 可随时到岗</div>
+        <div class="sub" style="font-size:9.5pt;">AI 产品经理 / AI 解决方案工程师 · 广州 / 佛山 · 可随时到岗</div>
       </div>
       <div style="text-align:right; font-size:9pt;" class="sub">
         18038864893　1010587473@qq.com<br>
@@ -368,7 +444,7 @@
     <div class="small" style="margin-top:3mm;">完整版 57 页作品集与证据包（设计锁、评测报告、20 票测试集、可复跑脚本）可按需提供。</div>
   </div>
 
-  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>05</span></div>
+  <div class="foot"><span>刘恺希 · AI 产品经理作品集</span><span>06</span></div>
 </div>
 
 </body>
